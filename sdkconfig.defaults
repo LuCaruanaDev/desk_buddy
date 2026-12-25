@@ -1,0 +1,15 @@
+# Project defaults. The generated sdkconfig is not tracked; persist settings here
+# (`idf.py save-defconfig` regenerates this file from the current config).
+
+# Hardware: ESP32-S3 (QFN56), 4 MB embedded flash, 2 MB embedded quad PSRAM
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_MODE_QUAD=y
+
+# Console on the built-in USB-Serial/JTAG port (/dev/ttyACM0)
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
+
+CONFIG_FREERTOS_HZ=1000
+
+# Board: Waveshare ESP32-S3-Zero, onboard WS2812 RGB LED on GPIO 21
+CONFIG_DESK_BUDDY_RGB_LED_GPIO=21

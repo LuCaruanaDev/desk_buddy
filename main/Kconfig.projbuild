@@ -1,0 +1,28 @@
+menu "Desk Buddy"
+
+    config DESK_BUDDY_RGB_LED_GPIO
+        int "Onboard RGB LED (WS2812) GPIO"
+        range 0 48
+        default 48
+        help
+            Data pin of the board's addressable RGB LED. Common values:
+            ESP32-S3-DevKitC-1 v1.0: 48, v1.1: 38; Waveshare ESP32-S3-Zero: 21;
+            Adafruit QT Py ESP32-S3: 39 (power on 38).
+
+    config DESK_BUDDY_RGB_LED_ORDER_RGB
+        bool "LED expects RGB byte order instead of GRB"
+        default n
+        help
+            Most WS2812 LEDs use GRB order. Enable this if red and green appear swapped.
+
+    config DESK_BUDDY_RGB_LED_BRIGHTNESS
+        int "RGB LED brightness (1-255)"
+        range 1 255
+        default 32
+
+    config DESK_BUDDY_HEARTBEAT_MS
+        int "Blink / heartbeat period (ms)"
+        range 100 60000
+        default 1000
+
+endmenu
