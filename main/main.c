@@ -8,6 +8,7 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "led_strip.h"
+#include "screen/screen.h"
 #include "sdkconfig.h"
 
 static const char *TAG = "desk_buddy";
@@ -48,10 +49,17 @@ static led_strip_handle_t rgb_led_init(void)
     return led;
 }
 
+
 void app_main(void)
 {
     ESP_LOGI(TAG, "starting on %s, IDF %s, RGB LED on GPIO %d", CONFIG_IDF_TARGET,
              esp_get_idf_version(), CONFIG_DESK_BUDDY_RGB_LED_GPIO);
+
+    // Keep going without a display, so the heartbeat still works
+    esp_err_t err = screen_init();
+    if (err != ESP_OK) {
+        ESP_LOGW(TAG, "running without the screen: %s", esp_err_to_name(err));
+    }
 
     led_strip_handle_t led = rgb_led_init();
     const TickType_t half_period = pdMS_TO_TICKS(CONFIG_DESK_BUDDY_HEARTBEAT_MS / 2);
