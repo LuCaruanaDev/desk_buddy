@@ -1,2 +1,5 @@
-idf_component_register(SRCS "main.c" "screen/screen.c"
+# Run `idf.py reconfigure` after adding, renaming or deleting a .c file
+file(GLOB_RECURSE SOURCES "${CMAKE_CURRENT_LIST_DIR}/*.c")
+
+idf_component_register(SRCS ${SOURCES}
                        INCLUDE_DIRS ".")
