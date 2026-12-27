@@ -20,12 +20,15 @@ void app_main(void)
     CONFIG_IDF_TARGET,
     esp_get_idf_version(), CONFIG_DESK_BUDDY_RGB_LED_GPIO
   );
-
   led_strip_handle_t iledh = init_iled();
-  iled_switch(iledh, &RED);
-
+  
   esp_err_t err = screen_init();
   if (err != ESP_OK){
     ESP_LOGW(TAG, "running without the screen: %s", esp_err_to_name(err));
+  }
+
+  while(true){
+    iled_switch(iledh, &RED);
+      ESP_LOGI(TAG, "mainloop");
   }
 }
