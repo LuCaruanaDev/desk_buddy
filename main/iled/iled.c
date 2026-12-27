@@ -86,5 +86,6 @@ esp_err_t iled_switch(
     return ESP_FAIL;
   }
 
+  led_strip_refresh(iledh);
   return ESP_OK;
 }
